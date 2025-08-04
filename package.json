@@ -1,13 +1,17 @@
 {
-  "name": "backend",
+  "name": "course-platform",
   "version": "1.0.0",
-  "description": "",
+  "description": "A comprehensive course platform similar to Coursera",
   "main": "src/index.js",
   "scripts": {
     "dev": "nodemon src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "client": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "dev:full": "concurrently \"npm run dev\" \"npm run client\"",
+    "seed": "node src/scripts/seedData.js"
   },
-  "keywords": [],
+  "keywords": ["courses", "learning", "education", "platform"],
   "author": "",
   "type": "module",
   "license": "ISC",
@@ -21,8 +25,12 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.12.2",
+    "multer": "^1.4.5-lts.1",
+    "multer-storage-cloudinary": "^4.0.0",
     "nodemon": "^3.1.9",
-    "realtimechattingapp": "file:..",
     "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
   }
 }
